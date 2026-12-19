@@ -1,0 +1,13 @@
+{
+  "name": "ringback-phone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional signed Twilio webhooks for Ringback",
+  "type": "commonjs",
+  "engines": {"node": ">=22.13.0"},
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {"twilio": "6.4.1"}
+}

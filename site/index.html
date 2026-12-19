@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try Ringback, a student-built concept for missed calls at local shops. Simulate consent, a booking text and a sample appointment with fictional data.">
+<meta name="theme-color" content="#f8f8fc">
+<title>Ringback | Missed call simulator</title>
+<link rel="stylesheet" href="app.css">
+<script defer src="policy.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" href="#main"><span data-icon="phone"></span>Ringback</a><span class="chip">Simulation only</span><button data-action="reset" class="link"><i data-icon="reset"></i>Reset demo</button></div></header>
+<main id="main" class="wrap">
+<div class="intro"><p class="eyebrow">Cosmo Hacks &nbsp; / &nbsp; Community tools</p><h1>Missed call, <em>open door.</em></h1><p>See how a local shop can offer a booking link when nobody picks up.</p></div>
+<div class="stage">
+<div class="left">
+<section class="panel setup">
+<div class="row title"><h2>Simulate a call</h2><button class="small" data-action="settings"><i data-icon="settings"></i>Shop settings</button></div>
+<div class="row shop"><i class="stamp" data-icon="bike"></i><div><b id="shop"></b><small id="service"></small></div><span class="lang" id="lang"></span></div>
+<div class="controls">
+<label for="caller">Caller</label><select id="caller"><option value="0">Maya · Student · 0101</option><option value="1">Luis · Neighbor · 0102</option><option value="2">Sam · Student · 0103</option></select>
+<fieldset><legend>Call outcome</legend><div class="segments">
+<label><input type="radio" name="outcome" value="no-answer" checked><span><i data-icon="miss"></i>Missed</span></label>
+<label><input type="radio" name="outcome" value="completed"><span><i data-icon="phone"></i>Answered</span></label>
+</div></fieldset>
+</div>
+<button class="primary" id="start" data-action="call">Simulate missed call</button>
+<p class="helper" id="helper">Fictional callers only. No calls or texts leave this page.</p>
+</section>
+<section class="panel history">
+<div class="row title"><h2>Activity</h2><button class="small" data-action="advance"><i data-icon="clock"></i>Skip 24 hours</button></div>
+<p class="metrics" id="metrics"></p>
+<ol id="events"></ol>
+</section>
+</div>
+<section class="preview" aria-labelledby="ptitle">
+<div class="row title"><h2 id="ptitle">Caller’s phone</h2><span id="who"></span></div>
+<div class="phone"><div class="status"><span id="time">9:41</span><span class="island"></span><span class="battery"><i data-icon="signal"></i><i data-icon="battery"></i></span></div>
+<div id="screen" tabindex="-1"></div><div class="homebar"></div></div>
+<p id="caption"></p>
+</section>
+</div>
+<div class="sr" role="status" id="say"></div>
+<footer><b>Ringback</b><span>One requested text per caller, per shop, per 24 hours.</span></footer>
+</main>
+<dialog id="settings" aria-labelledby="settings-title"><form id="settingsForm">
+<div class="row title"><h2 id="settings-title">Shop settings</h2><button type="button" aria-label="Close" data-action="close"><i data-icon="close"></i></button></div>
+<label for="business">Demo shop</label><select id="business"><option value="0">Maple Bike Shop</option><option value="1">Orchard Barber</option><option value="2">Corner Tutors</option></select>
+<label for="language">Caller prompt and message</label><select id="language"><option value="en">English</option><option value="es">Español</option></select>
+<p>These shops and booking pages are fictional. Each shop has its own consent history for this session.</p>
+<button class="primary">Save settings</button></form></dialog>
+</body></html>
